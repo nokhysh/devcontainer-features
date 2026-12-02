@@ -15,7 +15,7 @@ if [[ ! "$codex_version" =~ ^([0-9]+\.[0-9]+\.[0-9]+|latest)$ ]]; then
   echo "codexVersion must be an exact x.y.z version or latest." >&2
   exit 1
 fi
-packages=(ca-certificates curl git openssh-client ripgrep jq less nodejs npm)
+packages=(ca-certificates curl git openssh-client ripgrep jq less procps nodejs npm)
 case "${INSTALLPOSTGRESQLCLIENT:-false}" in
   true) packages+=(postgresql-client) ;;
   false) ;;

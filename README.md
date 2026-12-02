@@ -38,3 +38,5 @@ VSCodeの`Dev Containers: Add Dev Container Configuration Files...`でワーク�
 生成後は`Dev Containers: Reopen in Container`を実行する。ロックファイルは構築時に生成される。
 既存のdevcontainer.jsonがあるプロジェクトへテンプレートを再適用しない。
 フォルダを開くだけで設定ファイルが作られる仕組みではなく、初回の設定追加操作から自動生成する。
+
+CLIの実処理とVSCode拡張の確認範囲は[開発ツールの検証](docs/03_詳細設計/検証.md)に記録する。

@@ -1,6 +1,6 @@
 {
   "id": "dev-tools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Shared development tools",
   "description": "Git, SSH, Codex CLI and everyday development tools for Debian/Ubuntu containers.",
   "options": {

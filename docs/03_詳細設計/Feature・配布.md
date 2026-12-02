@@ -3,7 +3,7 @@
 ## Feature
 
 IDはdev-tools、初期版は1.0.0。Debian/Ubuntuのapt-getとroot権限を前提とする。
-Git、SSH、curl、ripgrep、jq、less、Node.js、npmをディストリビューションのパッケージで導入する。
+Git、SSH、curl、ripgrep、jq、less、procps（ps）、Node.js、npmをディストリビューションのパッケージで導入する。
 Codex CLIはnpmでグローバルインストールする。
 
 - codexVersion: 既定0.173.0。完全なx.y.zまたはlatestのみ受け付ける。
@@ -29,3 +29,7 @@ GHCRへ公開したFeatureをmini-fisheryの構成で取得・ビルドできる
 
 GitHub Actionsはpackages:writeとcontents:readの権限を使う。
 CodexログインやGitリモート認証は利用環境で行い、トークン・SSH秘密鍵・個人設定はFeatureへ含めない。
+
+## Codexのプロセス確認依存
+
+1.0.1でprocpsを追加する。Codexの通常起動はバックグラウンドapp-serverのPID確認にpsを使うため、--versionの成功だけでは起動検証にならない。テストではpsによる実プロセス照会と、隔離したCODEX_HOMEでのデーモン起動・終了も確認する。
