@@ -1,0 +1,32 @@
+{
+  "id": "dev-tools",
+  "version": "1.0.0",
+  "name": "Shared development tools",
+  "description": "Git, SSH, Codex CLI and everyday development tools for Debian/Ubuntu containers.",
+  "options": {
+    "codexVersion": {
+      "type": "string",
+      "default": "0.173.0",
+      "description": "Codex CLI version (exact x.y.z or latest)."
+    },
+    "installPostgresqlClient": {
+      "type": "boolean",
+      "default": false,
+      "description": "Install psql for projects that use PostgreSQL."
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "openai.chatgpt",
+        "eamodio.gitlens",
+        "mhutchie.git-graph",
+        "usernamehw.errorlens",
+        "yzhang.markdown-all-in-one",
+        "shd101wyy.markdown-preview-enhanced",
+        "hediet.vscode-drawio",
+        "mechatroner.rainbow-csv"
+      ]
+    }
+  }
+}

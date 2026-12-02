@@ -1,0 +1,10 @@
+{
+  "postgresql": {
+    "image": "python:3.12-slim",
+    "features": {
+      "dev-tools": {
+        "installPostgresqlClient": true
+      }
+    }
+  }
+}
