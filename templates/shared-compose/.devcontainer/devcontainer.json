@@ -1,0 +1,11 @@
+{
+  "name": "${localWorkspaceFolderBasename}",
+  "dockerComposeFile": "${templateOption:composeFile}",
+  "service": "${templateOption:service}",
+  "workspaceFolder": "${templateOption:workspaceFolder}",
+  "overrideCommand": false,
+  "shutdownAction": "none",
+  "features": {
+    "ghcr.io/nokhysh/devcontainer-features/dev-tools:1": {}
+  }
+}

@@ -24,3 +24,17 @@ mainへの変更はGitHub Actionsで検証後、GHCRへ自動公開する。
 Codexは初回利用時にコンテナ側でサインインする。認証情報はFeatureに含めない。
 
 設計と運用の詳細は[docs/README.md](docs/README.md)を参照。
+
+## 別プロジェクトの設定を自動生成する
+
+VSCodeの`Dev Containers: Add Dev Container Configuration Files...`でワークスペースへの追加を選び、テンプレート選択欄へ次のIDを入力する。
+
+- 新規開発環境: `ghcr.io/nokhysh/devcontainer-templates/shared-tools:1`
+- 既存Docker Compose: `ghcr.io/nokhysh/devcontainer-templates/shared-compose:1`
+
+`Use ... as template...`を選ぶと、質問への回答から`.devcontainer/devcontainer.json`が生成される。
+新規環境では言語に合うイメージを選び、既存Composeではファイル名・サービス名・コンテナ内のソース共有先を指定する。
+必要な言語拡張やアプリの依存ライブラリはプロジェクト側で設定する。
+生成後は`Dev Containers: Reopen in Container`を実行する。ロックファイルは構築時に生成される。
+既存のdevcontainer.jsonがあるプロジェクトへテンプレートを再適用しない。
+フォルダを開くだけで設定ファイルが作られる仕組みではなく、初回の設定追加操作から自動生成する。

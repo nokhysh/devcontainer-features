@@ -1,0 +1,24 @@
+{
+  "id": "shared-compose",
+  "version": "1.0.0",
+  "name": "Existing Compose with shared tools (nokhysh)",
+  "description": "Generate only devcontainer.json for an existing Debian/Ubuntu Compose service.",
+  "documentationURL": "https://github.com/nokhysh/devcontainer-features/blob/main/docs/03_\u8a73\u7d30\u8a2d\u8a08/\u30c6\u30f3\u30d7\u30ec\u30fc\u30c8.md",
+  "options": {
+    "composeFile": {
+      "type": "string",
+      "description": "Compose path relative to .devcontainer/ (existing file).",
+      "default": "../compose.yaml"
+    },
+    "service": {
+      "type": "string",
+      "description": "Existing development service name.",
+      "default": "api"
+    },
+    "workspaceFolder": {
+      "type": "string",
+      "description": "Existing source mount path inside the container.",
+      "default": "/work"
+    }
+  }
+}

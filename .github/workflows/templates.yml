@@ -1,0 +1,33 @@
+name: Validate and publish Templates
+on:
+  push:
+    branches: [main]
+    paths: ["templates/**", "test-templates.py", ".github/workflows/templates.yml"]
+  pull_request:
+    paths: ["templates/**", "test-templates.py", ".github/workflows/templates.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 test-templates.py
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: devcontainers/action@v1
+        with:
+          publish-templates: "true"
+          base-path-to-templates: "./templates"
+          templates-namespace: "nokhysh/devcontainer-templates"
+          generate-docs: "false"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,7 @@
+{
+  "name": "${localWorkspaceFolderBasename}",
+  "image": "${templateOption:image}",
+  "features": {
+    "ghcr.io/nokhysh/devcontainer-features/dev-tools:1": {}
+  }
+}

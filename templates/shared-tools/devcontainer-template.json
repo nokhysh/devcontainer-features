@@ -1,0 +1,19 @@
+{
+  "id": "shared-tools",
+  "version": "1.0.0",
+  "name": "Shared development tools (nokhysh)",
+  "description": "Generate a devcontainer.json with shared Git, Codex and VSCode tools.",
+  "documentationURL": "https://github.com/nokhysh/devcontainer-features/blob/main/docs/03_\u8a73\u7d30\u8a2d\u8a08/\u30c6\u30f3\u30d7\u30ec\u30fc\u30c8.md",
+  "options": {
+    "image": {
+      "type": "string",
+      "description": "Development image (choose the language/version for this project).",
+      "default": "mcr.microsoft.com/devcontainers/base:bookworm",
+      "proposals": [
+        "mcr.microsoft.com/devcontainers/base:bookworm",
+        "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+        "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm"
+      ]
+    }
+  }
+}
